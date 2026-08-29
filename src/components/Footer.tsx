@@ -1,3 +1,7 @@
+import Link from 'next/link';
+import { useRouter } from 'next/router';
+import { Link as ScrollLink } from 'react-scroll';
+
 import config from '../config/index.json';
 import StartupBadge from './StartupBadge';
 
@@ -5,6 +9,7 @@ const Footer = () => {
   const { company, about } = config;
   const { logo, name: companyName } = company;
   const { socialMedia } = about;
+  const router = useRouter();
 
   return (
     <div className="bg-background dark:bg-[#09090b] relative z-10">
@@ -33,12 +38,12 @@ const Footer = () => {
             </p>
 
             <div className="flex items-center gap-3">
-              <a
+              <Link
                 href="/contact"
                 className="inline-flex items-center justify-center px-6 py-2.5 border border-gray-200 dark:border-gray-800 rounded-full text-sm font-medium text-gray-900 dark:text-white hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors"
               >
                 Contact Us
-              </a>
+              </Link>
               <StartupBadge variant="footer" />
             </div>
           </div>
@@ -49,16 +54,45 @@ const Footer = () => {
               Navigation
             </h4>
             <ul className="space-y-4">
-              {config.navigation.map((item, idx) => (
-                <li key={idx}>
-                  <a
-                    href={item.href}
-                    className="text-gray-600 dark:text-gray-400 hover:text-primary dark:hover:text-primary transition-colors text-sm font-medium"
-                  >
-                    {item.name}
-                  </a>
-                </li>
-              ))}
+              {config.navigation.map((item) => {
+                if (item.href.startsWith('/')) {
+                  return (
+                    <li key={item.name}>
+                      <Link
+                        href={item.href}
+                        className="text-gray-600 dark:text-gray-400 hover:text-primary dark:hover:text-primary transition-colors text-sm font-medium"
+                      >
+                        {item.name}
+                      </Link>
+                    </li>
+                  );
+                }
+                if (router.pathname === '/') {
+                  return (
+                    <li key={item.name}>
+                      <ScrollLink
+                        spy={true}
+                        smooth={true}
+                        duration={1000}
+                        to={item.href}
+                        className="text-gray-600 dark:text-gray-400 hover:text-primary dark:hover:text-primary transition-colors text-sm font-medium cursor-pointer"
+                      >
+                        {item.name}
+                      </ScrollLink>
+                    </li>
+                  );
+                }
+                return (
+                  <li key={item.name}>
+                    <Link
+                      href={`/#${item.href}`}
+                      className="text-gray-600 dark:text-gray-400 hover:text-primary dark:hover:text-primary transition-colors text-sm font-medium"
+                    >
+                      {item.name}
+                    </Link>
+                  </li>
+                );
+              })}
             </ul>
           </div>
 
@@ -152,18 +186,18 @@ const Footer = () => {
             reserved.
           </p>
           <div className="flex gap-6 mt-4 md:mt-0">
-            <a
+            <Link
               href="/privacy"
               className="text-sm text-gray-500 dark:text-gray-500 hover:text-primary transition-colors"
             >
               Privacy Policy
-            </a>
-            <a
+            </Link>
+            <Link
               href="/terms"
               className="text-sm text-gray-500 dark:text-gray-500 hover:text-primary transition-colors"
             >
               Terms of Service
-            </a>
+            </Link>
           </div>
         </div>
       </div>

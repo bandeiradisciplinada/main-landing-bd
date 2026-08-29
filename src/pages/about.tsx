@@ -1,39 +1,23 @@
 import Head from 'next/head';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
+import StartupBadge from '../components/StartupBadge';
 
 const timeline = [
   {
-    year: '2023',
+    year: '2026',
     milestones: [
       {
-        title: 'Official Incorporation',
+        title: 'Official Startup & Innovation Recognition',
         description:
-          'Successful legal registration of Bandeira Disciplinada, Unipessoal Lda. in Lisbon, Portugal.',
-        date: 'January 2023',
+          'Officially granted the certified Startup Statute by Startup Portugal (under Law n.º 21/2023), validating our technological innovation and compliance with national standards (IAPMEI / ANI framework).',
+        date: 'August 27, 2026',
       },
       {
-        title: 'Strategic Tech Pivot',
+        title: 'DestinAI Adaptation',
         description:
-          'Strategic pivot to leverage AI APIs (OpenAI, Gemini) for localized, privacy-first solutions instead of competing with global LLMs.',
-        date: 'Q1 - Q4 2023',
-      },
-    ],
-  },
-  {
-    year: '2024',
-    milestones: [
-      {
-        title: 'namak.dev Platform',
-        description:
-          'Initiated and beta-tested namak.dev, a comprehensive event management system for physical and virtual career fairs.',
-        date: 'Q1 - Q2 2024',
-      },
-      {
-        title: 'Corporate Integration',
-        description:
-          'Strategic corporation to launch the ANAC project, securing vital corporate insights and regulatory experience.',
-        date: 'Q3 - Q4 2024',
+          'Extensive R&D to adapt the DestinAI core technology for Jobja, culminating in the public launch of future.jobja.org.',
+        date: 'Q1 2026',
       },
     ],
   },
@@ -41,16 +25,10 @@ const timeline = [
     year: '2025',
     milestones: [
       {
-        title: 'ZeroG Launch',
+        title: 'jobja.org Relaunch',
         description:
-          'Officially published ZeroG, a specialized Spaced Repetition System (SRS) for European Portuguese, on Apple App Store and Google Play.',
-        date: 'Q1 2025',
-      },
-      {
-        title: 'pthub.me Deployment',
-        description:
-          'Launched pthub.me to demystify Portuguese labor calculations, taxes, and financial bureaucracy for tech workers.',
-        date: 'Q2 2025',
+          'Successfully unified the standalone micro-services back into the core jobja.org career navigation platform.',
+        date: 'Q4 2025',
       },
       {
         title: 'subflow.work Release',
@@ -59,21 +37,50 @@ const timeline = [
         date: 'Q3 2025',
       },
       {
-        title: 'jobja.org Relaunch',
+        title: 'pthub.me Deployment',
         description:
-          'Successfully unified the standalone micro-services back into the core jobja.org career navigation platform.',
-        date: 'Q4 2025',
+          'Launched pthub.me to demystify Portuguese labor calculations, taxes, and financial bureaucracy for tech workers.',
+        date: 'Q2 2025',
+      },
+      {
+        title: 'ZeroG Launch',
+        description:
+          'Officially published ZeroG, a specialized Spaced Repetition System (SRS) for European Portuguese, on Apple App Store and Google Play.',
+        date: 'Q1 2025',
       },
     ],
   },
   {
-    year: '2026',
+    year: '2024',
     milestones: [
       {
-        title: 'DestinAI Adaptation',
+        title: 'Corporate Integration',
         description:
-          'Extensive R&D to adapt the DestinAI core technology for Jobja, culminating in the public launch of future.jobja.org.',
-        date: 'Q1 2026',
+          'Strategic corporation to launch the ANAC project, securing vital corporate insights and regulatory experience.',
+        date: 'Q3 - Q4 2024',
+      },
+      {
+        title: 'namak.dev Platform',
+        description:
+          'Initiated and beta-tested namak.dev, a comprehensive event management system for physical and virtual career fairs.',
+        date: 'Q1 - Q2 2024',
+      },
+    ],
+  },
+  {
+    year: '2023',
+    milestones: [
+      {
+        title: 'Strategic Tech Pivot',
+        description:
+          'Strategic pivot to leverage AI APIs (OpenAI, Gemini) for localized, privacy-first solutions instead of competing with global LLMs.',
+        date: 'Q1 - Q4 2023',
+      },
+      {
+        title: 'Official Incorporation',
+        description:
+          'Successful legal registration of Bandeira Disciplinada, Unipessoal Lda. in Lisbon, Portugal.',
+        date: 'January 2023',
       },
     ],
   },
@@ -126,14 +133,18 @@ const AboutPage = () => {
         <div className="absolute bottom-1/2 left-0 w-[500px] h-[500px] bg-secondary/10 dark:bg-secondary/5 rounded-full blur-3xl opacity-50 pointer-events-none"></div>
 
         {/* Hero Section */}
-        <section className="container mx-auto px-4 sm:px-6 max-w-4xl text-center relative z-10 mb-20">
+        <section className="container mx-auto px-4 sm:px-6 max-w-4xl text-center relative z-10 mb-28">
           <h1 className="text-5xl md:text-7xl font-extrabold mb-6 drop-shadow-sm text-transparent bg-clip-text bg-gradient-to-r from-primary to-secondary">
             Our Story
           </h1>
-          <p className="text-xl text-gray-600 dark:text-gray-300 mx-auto leading-relaxed">
+          <p className="text-xl text-gray-600 dark:text-gray-300 mx-auto leading-relaxed max-w-2xl">
             Founded in Lisbon, Bandeira Disciplinada is dedicated to solving
             complex navigation challenges through elegant, AI-driven platforms.
           </p>
+
+          <div className="max-w-3xl mx-auto mt-14">
+            <StartupBadge variant="banner" />
+          </div>
         </section>
 
         {/* Team Section (Moved Up) */}

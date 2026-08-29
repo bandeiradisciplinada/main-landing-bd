@@ -1,4 +1,5 @@
 import config from '../config/index.json';
+import StartupBadge from './StartupBadge';
 
 const Footer = () => {
   const { company, about } = config;
@@ -25,17 +26,21 @@ const Footer = () => {
                 {companyName}
               </h2>
             </div>
-            <p className="text-sm text-gray-600 dark:text-gray-400 max-w-xs leading-relaxed mb-6">
+            <p className="text-sm text-gray-600 dark:text-gray-400 max-w-xs leading-relaxed mb-4">
               Rua das Pedras Negras, n.º 1, 1.º, dt.º
               <br />
               1100-404 Lisbon, Portugal.
             </p>
-            <a
-              href="/contact"
-              className="inline-flex items-center justify-center px-6 py-2.5 border border-gray-200 dark:border-gray-800 rounded-full text-sm font-medium text-gray-900 dark:text-white hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors"
-            >
-              Contact Us
-            </a>
+
+            <div className="flex items-center gap-3">
+              <a
+                href="/contact"
+                className="inline-flex items-center justify-center px-6 py-2.5 border border-gray-200 dark:border-gray-800 rounded-full text-sm font-medium text-gray-900 dark:text-white hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors"
+              >
+                Contact Us
+              </a>
+              <StartupBadge variant="footer" />
+            </div>
           </div>
 
           {/* Links Column */}

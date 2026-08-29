@@ -1,10 +1,14 @@
 import { GetStaticPaths, GetStaticProps } from 'next';
-import Head from 'next/head';
-
+import SEO from '../../components/SEO';
 import Footer from '../../components/Footer';
 import Header from '../../components/Header';
 import LazyShow from '../../components/LazyShow';
 import config from '../../config/index.json';
+import {
+  getBreadcrumbSchema,
+  getOrganizationSchema,
+  getSoftwareAppSchema,
+} from '../../components/JsonLd';
 
 interface Feature {
   title: string;
@@ -33,19 +37,34 @@ interface Props {
 const ProductPage: React.FC<Props> = ({ product }) => {
   if (!product) return null;
 
+  const schemaData = [
+    getOrganizationSchema(),
+    getBreadcrumbSchema([
+      { name: 'Home', url: '/' },
+      { name: 'Products', url: '/#product' },
+      { name: product.title, url: `/products/${product.slug}` },
+    ]),
+    getSoftwareAppSchema({
+      name: product.title,
+      description: product.description,
+      url:
+        product.website ||
+        `https://bandeiradisciplinada.com/products/${product.slug}`,
+      applicationCategory: 'BusinessApplication',
+      image: product.img,
+      features: product.features.map((f) => f.title),
+    }),
+  ];
+
   return (
     <>
-      <Head>
-        <title>{product.title} | Bandeira Disciplinada</title>
-        <meta name="description" content={product.description} />
-        <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <meta
-          property="og:title"
-          content={`${product.title} | Bandeira Disciplinada`}
-        />
-        <meta property="og:description" content={product.description} />
-        <meta property="og:image" content={product.img} />
-      </Head>
+      <SEO
+        title={product.title}
+        description={product.description}
+        canonical={`/products/${product.slug}`}
+        ogImage={product.img}
+        schemaData={schemaData}
+      />
 
       <Header />
 

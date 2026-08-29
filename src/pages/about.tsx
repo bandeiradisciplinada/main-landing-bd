@@ -1,7 +1,11 @@
-import Head from 'next/head';
+import SEO from '../components/SEO';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
 import StartupBadge from '../components/StartupBadge';
+import {
+  getOrganizationSchema,
+  getBreadcrumbSchema,
+} from '../components/JsonLd';
 
 const timeline = [
   {
@@ -115,15 +119,22 @@ const team = [
 ];
 
 const AboutPage = () => {
+  const schemaData = [
+    getOrganizationSchema(),
+    getBreadcrumbSchema([
+      { name: 'Home', url: '/' },
+      { name: 'About Us', url: '/about' },
+    ]),
+  ];
+
   return (
     <>
-      <Head>
-        <title>About Us | Bandeira Disciplinada</title>
-        <meta
-          name="description"
-          content="The story of Bandeira Disciplinada, a tech company driving career navigation and financial literacy."
-        />
-      </Head>
+      <SEO
+        title="About Us"
+        description="The story of Bandeira Disciplinada — a Lisbon-based AI software studio certified by Startup Portugal (Law n.º 21/2023), driving innovation in career navigation, education, and civic tools."
+        canonical="/about"
+        schemaData={schemaData}
+      />
 
       <Header />
 

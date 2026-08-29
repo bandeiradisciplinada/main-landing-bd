@@ -1,7 +1,12 @@
-import Head from 'next/head';
+import SEO from '../components/SEO';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
 import config from '../config/index.json';
+import {
+  getBreadcrumbSchema,
+  getJobPostingSchema,
+  getOrganizationSchema,
+} from '../components/JsonLd';
 
 const jobs = [
   {
@@ -31,15 +36,30 @@ const jobs = [
 ];
 
 const CareersPage = () => {
+  const schemaData = [
+    getOrganizationSchema(),
+    getBreadcrumbSchema([
+      { name: 'Home', url: '/' },
+      { name: 'Careers', url: '/careers' },
+    ]),
+    ...jobs.map((job) =>
+      getJobPostingSchema({
+        title: job.title,
+        description: job.description,
+        jobLocation: job.location,
+        hiringOrganizationName: 'BANDEIRA DISCIPLINADA, UNIPESSOAL LDA',
+      }),
+    ),
+  ];
+
   return (
     <>
-      <Head>
-        <title>Careers | Bandeira Disciplinada</title>
-        <meta
-          name="description"
-          content="Join our team and help build the future of AI-driven career navigation."
-        />
-      </Head>
+      <SEO
+        title="Careers"
+        description="Join Bandeira Disciplinada — a certified AI software studio in Lisbon. Explore open roles in Engineering, AI Research, and UI/UX Design."
+        canonical="/careers"
+        schemaData={schemaData}
+      />
 
       <Header />
 

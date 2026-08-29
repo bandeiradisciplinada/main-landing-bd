@@ -1,14 +1,29 @@
-import Head from 'next/head';
+import SEO from '../components/SEO';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
 import config from '../config/index.json';
+import {
+  getBreadcrumbSchema,
+  getOrganizationSchema,
+} from '../components/JsonLd';
 
 const PrivacyPolicy = () => {
+  const schemaData = [
+    getOrganizationSchema(),
+    getBreadcrumbSchema([
+      { name: 'Home', url: '/' },
+      { name: 'Privacy Policy', url: '/privacy' },
+    ]),
+  ];
+
   return (
     <>
-      <Head>
-        <title>Privacy Policy | {config.company.name}</title>
-      </Head>
+      <SEO
+        title="Privacy Policy"
+        description="Privacy policy and data protection terms for Bandeira Disciplinada and its suite of AI software applications."
+        canonical="/privacy"
+        schemaData={schemaData}
+      />
 
       <Header />
 

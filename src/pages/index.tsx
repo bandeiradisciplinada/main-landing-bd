@@ -1,15 +1,33 @@
 import Footer from '../components/Footer';
 import Canvas from '../components/Canvas';
+import FAQ, { homeFAQs } from '../components/FAQ';
 import Features from '../components/Features';
 import Header from '../components/Header';
 import LazyShow from '../components/LazyShow';
 import MainHero from '../components/MainHero';
 import MainHeroImage from '../components/MainHeroImage';
 import Product from '../components/Product';
+import SEO from '../components/SEO';
+import {
+  getOrganizationSchema,
+  getWebSiteSchema,
+  getFAQSchema,
+} from '../components/JsonLd';
 
 const App = () => {
+  const homeSchema = [
+    getOrganizationSchema(),
+    getWebSiteSchema(),
+    getFAQSchema(homeFAQs),
+  ];
+
   return (
     <>
+      <SEO
+        canonical="/"
+        description="Bandeira Disciplinada is a certified Portuguese AI software studio developing cutting-edge platforms for career navigation (JobJa), gamified education (ZeroG), and privacy-first AI tools."
+        schemaData={homeSchema}
+      />
       <Header />
       <div className={`grid gap-y-16 overflow-hidden`}>
         <div className={`relative`}>
@@ -36,9 +54,9 @@ const App = () => {
         <LazyShow>
           <Features />
         </LazyShow>
-        {/* <LazyShow>
-        <Pricing />
-      </LazyShow> */}
+        <LazyShow>
+          <FAQ />
+        </LazyShow>
         <LazyShow>
           <>
             <Footer />

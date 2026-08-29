@@ -1,8 +1,12 @@
 import { useState } from 'react';
-import Head from 'next/head';
+import SEO from '../components/SEO';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
 import config from '../config/index.json';
+import {
+  getOrganizationSchema,
+  getBreadcrumbSchema,
+} from '../components/JsonLd';
 
 const Contact = () => {
   const [message, setMessage] = useState('');
@@ -22,11 +26,22 @@ const Contact = () => {
     );
   };
 
+  const schemaData = [
+    getOrganizationSchema(),
+    getBreadcrumbSchema([
+      { name: 'Home', url: '/' },
+      { name: 'Contact', url: '/contact' },
+    ]),
+  ];
+
   return (
     <>
-      <Head>
-        <title>Contact Us | {config.company.name}</title>
-      </Head>
+      <SEO
+        title="Contact Us"
+        description="Get in touch with Bandeira Disciplinada for product inquiries, strategic partnerships, consultation, and investor relations."
+        canonical="/contact"
+        schemaData={schemaData}
+      />
 
       <Header />
 

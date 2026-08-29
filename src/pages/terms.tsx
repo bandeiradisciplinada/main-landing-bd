@@ -1,14 +1,29 @@
-import Head from 'next/head';
+import SEO from '../components/SEO';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
 import config from '../config/index.json';
+import {
+  getBreadcrumbSchema,
+  getOrganizationSchema,
+} from '../components/JsonLd';
 
 const TermsOfService = () => {
+  const schemaData = [
+    getOrganizationSchema(),
+    getBreadcrumbSchema([
+      { name: 'Home', url: '/' },
+      { name: 'Terms of Service', url: '/terms' },
+    ]),
+  ];
+
   return (
     <>
-      <Head>
-        <title>Terms of Service | {config.company.name}</title>
-      </Head>
+      <SEO
+        title="Terms of Service"
+        description="Terms of service and legal conditions for using Bandeira Disciplinada platforms and AI services."
+        canonical="/terms"
+        schemaData={schemaData}
+      />
 
       <Header />
 

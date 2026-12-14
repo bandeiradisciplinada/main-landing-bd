@@ -10,7 +10,7 @@ import config from '../config/index.json';
 
 const Menu = () => {
   const { navigation, company, callToAction } = config;
-  const { name: companyName, logo } = company;
+  const { name: companyName, logo, logoLight, logoDark } = company;
   const router = useRouter();
 
   return (
@@ -26,9 +26,14 @@ const Menu = () => {
                 <Link href="/">
                   <span className="sr-only">{companyName}</span>
                   <img
-                    alt="logo"
-                    className="h-10 w-auto sm:h-12 cursor-pointer transition-transform hover:scale-105"
-                    src={logo}
+                    alt={companyName}
+                    className="h-8 w-auto sm:h-10 cursor-pointer transition-transform hover:scale-105 block dark:hidden"
+                    src={logoLight || logo}
+                  />
+                  <img
+                    alt={companyName}
+                    className="h-8 w-auto sm:h-10 cursor-pointer transition-transform hover:scale-105 hidden dark:block"
+                    src={logoDark || logo}
                   />
                 </Link>
                 <div className="-mr-2 flex items-center md:hidden">
@@ -111,7 +116,16 @@ const Menu = () => {
           >
             <div className="px-6 pt-6 pb-4 flex items-center justify-between">
               <div>
-                <img className="h-10 w-auto" src={logo} alt="logo" />
+                <img
+                  className="h-8 w-auto block dark:hidden"
+                  src={logoLight || logo}
+                  alt={companyName}
+                />
+                <img
+                  className="h-8 w-auto hidden dark:block"
+                  src={logoDark || logo}
+                  alt={companyName}
+                />
               </div>
               <div className="-mr-2">
                 <Popover.Button className="bg-gray-100 dark:bg-gray-800 rounded-full p-3 inline-flex items-center justify-center text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-white focus:outline-none focus:ring-2 focus:ring-inset focus:ring-primary transition-colors">

@@ -7,7 +7,7 @@ import StartupBadge from './StartupBadge';
 
 const Footer = () => {
   const { company, about } = config;
-  const { logo, name: companyName } = company;
+  const { logo, logoSquareLight, logoSquareDark, name: companyName } = company;
   const { socialMedia } = about;
   const router = useRouter();
 
@@ -20,11 +20,16 @@ const Footer = () => {
           {/* Brand Column */}
           <div className="flex flex-col items-start justify-start">
             <div className="flex items-center gap-4 mb-6 group cursor-pointer">
-              <div className="p-2 bg-white dark:bg-black rounded-xl shadow-md group-hover:shadow-primary/20 transition-all duration-300">
+              <div className="p-2 bg-white dark:bg-black rounded-xl shadow-md border border-gray-100 dark:border-white/10 group-hover:shadow-primary/20 transition-all duration-300">
                 <img
-                  src={logo}
+                  src={logoSquareLight || logo}
                   alt={companyName}
-                  className="w-12 h-12 object-contain"
+                  className="w-12 h-12 object-contain block dark:hidden"
+                />
+                <img
+                  src={logoSquareDark || logo}
+                  alt={companyName}
+                  className="w-12 h-12 object-contain hidden dark:block"
                 />
               </div>
               <h2 className="text-2xl font-extrabold text-gray-900 dark:text-white tracking-tight">

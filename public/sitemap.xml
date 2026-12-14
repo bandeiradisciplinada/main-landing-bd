@@ -3,7 +3,7 @@
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://bandeiradisciplinada.com/</loc>
-    <lastmod>2026-08-29</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
@@ -15,33 +15,15 @@
   </url>
   <url>
     <loc>https://bandeiradisciplinada.com/products/jobja</loc>
-    <lastmod>2026-08-29</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://bandeiradisciplinada.com/products/zerog</loc>
-    <lastmod>2026-08-29</lastmod>
+    <loc>https://bandeiradisciplinada.com/products/destinai</loc>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://bandeiradisciplinada.com/products/subflow</loc>
-    <lastmod>2026-08-29</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://bandeiradisciplinada.com/products/pthub</loc>
-    <lastmod>2026-08-29</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://bandeiradisciplinada.com/products/namak</loc>
-    <lastmod>2026-08-29</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.9</priority>
   </url>
   <url>
     <loc>https://bandeiradisciplinada.com/careers</loc>

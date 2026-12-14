@@ -3,35 +3,15 @@ import SEO from '../../components/SEO';
 import Footer from '../../components/Footer';
 import Header from '../../components/Header';
 import LazyShow from '../../components/LazyShow';
-import config from '../../config/index.json';
+import { ProductItem, productsConfig } from '../../config/products';
 import {
   getBreadcrumbSchema,
   getOrganizationSchema,
   getSoftwareAppSchema,
 } from '../../components/JsonLd';
 
-interface Feature {
-  title: string;
-  description: string;
-}
-
-interface ProductData {
-  title: string;
-  slug: string;
-  description: string;
-  website: string;
-  img: string;
-  imgDark?: string;
-  usersCount?: string;
-  calendarUrl?: string;
-  investorPitch?: string;
-  stack?: string[];
-  extraImages?: string[];
-  features: Feature[];
-}
-
 interface Props {
-  product: ProductData;
+  product: ProductItem;
 }
 
 const ProductPage: React.FC<Props> = ({ product }) => {
@@ -120,17 +100,17 @@ const ProductPage: React.FC<Props> = ({ product }) => {
         </section>
 
         {/* Tech Stack & Scale Section */}
-        {(product.usersCount ||
+        {(product.latestVersion ||
           (product.stack && product.stack.length > 0)) && (
           <section className="relative z-10 py-16 bg-white/5 dark:bg-black/20 border-y border-gray-100 dark:border-gray-800/50 backdrop-blur-md">
             <div className="container mx-auto px-4 sm:px-6 max-w-5xl text-center">
-              {product.usersCount && (
+              {product.latestVersion && (
                 <div className="mb-10">
                   <h3 className="text-sm font-bold tracking-widest text-primary uppercase mb-2">
-                    Active Users
+                    Latest Version
                   </h3>
                   <p className="text-4xl md:text-5xl font-extrabold text-gray-900 dark:text-white drop-shadow-sm">
-                    {product.usersCount}
+                    {product.latestVersion}
                   </p>
                 </div>
               )}
@@ -248,8 +228,7 @@ const ProductPage: React.FC<Props> = ({ product }) => {
 };
 
 export const getStaticPaths: GetStaticPaths = async () => {
-  const { product } = config;
-  const paths = product.items.map((item) => ({
+  const paths = productsConfig.items.map((item) => ({
     params: { slug: item.slug },
   }));
 
@@ -257,10 +236,13 @@ export const getStaticPaths: GetStaticPaths = async () => {
 };
 
 export const getStaticProps: GetStaticProps = async ({ params }) => {
-  const { product } = config;
-  const currentProduct = product.items.find(
+  const currentProduct = productsConfig.items.find(
     (item) => item.slug === params?.slug,
   );
+
+  if (!currentProduct) {
+    return { notFound: true };
+  }
 
   return {
     props: {

@@ -25,7 +25,7 @@ const App = () => {
     <>
       <SEO
         canonical="/"
-        description="Bandeira Disciplinada is a certified Portuguese AI software studio developing cutting-edge platforms for career navigation (JobJa), gamified education (ZeroG), and privacy-first AI tools."
+        description="Bandeira Disciplinada is a certified Portuguese AI software studio building JobJa (AI-assisted job application workspace) and DestinAI (ESCO-aligned AI career orientation and skills intelligence platform)."
         schemaData={homeSchema}
       />
       <Header />

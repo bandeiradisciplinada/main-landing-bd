@@ -50,7 +50,7 @@ export const getOrganizationSchema = () => ({
   logo: 'https://bandeiradisciplinada.com/assets/images/logo.png',
   image: 'https://bandeiradisciplinada.com/assets/images/happyTeam.jpg',
   description:
-    'Bandeira Disciplinada is a Lisbon-based AI software studio and certified startup under Portuguese Law n.º 21/2023, building intelligent platforms for career advancement, education, multilingual processing, and financial utilities.',
+    'Bandeira Disciplinada is a Lisbon-based AI software studio and certified startup under Portuguese Law n.º 21/2023, specializing in applied AI engineering, career orientation (DestinAI), and AI-assisted job application workflows (JobJa).',
   taxID: '517312646',
   foundingDate: '2023-01',
   address: {
@@ -93,11 +93,13 @@ export const getOrganizationSchema = () => ({
   ],
   knowsAbout: [
     'Artificial Intelligence',
+    'Applied AI Engineering',
     'Machine Learning',
     'Natural Language Processing',
-    'Generative Engine Optimization',
+    'Fine-tuned LLMs',
+    'Vector Similarity Search',
+    'European ESCO Taxonomy',
     'Career Navigation',
-    'Spaced Repetition',
     'Portuguese Language AI',
     'OCR Transformer Models',
   ],
@@ -112,17 +114,7 @@ export const getOrganizationSchema = () => ({
           name: 'JobJa',
           url: 'https://jobja.org',
           description:
-            'AI-powered recruitment and career advancement platform.',
-        },
-      },
-      {
-        '@type': 'Offer',
-        itemOffered: {
-          '@type': 'SoftwareApplication',
-          name: 'ZeroG',
-          url: 'https://zerog.work',
-          description:
-            'Mobile gamified spaced-repetition learning application.',
+            'AI-assisted job application workspace for importing job postings, tailoring resumes and cover letters, preparing for interviews, and tracking applications.',
         },
       },
       {
@@ -131,7 +123,19 @@ export const getOrganizationSchema = () => ({
           '@type': 'SoftwareApplication',
           name: 'DestinAI',
           url: 'https://destinai.org',
-          description: 'AI career path simulation and role mapping engine.',
+          description:
+            'AI-powered career orientation and skills intelligence platform built on the European ESCO taxonomy across 3,000+ occupations and 13,000+ skills.',
+        },
+      },
+      /*
+      {
+        '@type': 'Offer',
+        itemOffered: {
+          '@type': 'SoftwareApplication',
+          name: 'ZeroG',
+          url: 'https://zerog.work',
+          description:
+            'Mobile gamified spaced-repetition learning application.',
         },
       },
       {
@@ -164,6 +168,7 @@ export const getOrganizationSchema = () => ({
             'Portuguese salary, tax (IRS/IMI), and civic calculation suite.',
         },
       },
+      */
     ],
   },
 });

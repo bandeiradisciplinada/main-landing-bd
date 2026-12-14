@@ -10,7 +10,7 @@ export const homeFAQs: FAQItemData[] = [
   {
     question: 'What is Bandeira Disciplinada?',
     answer:
-      'Bandeira Disciplinada (BANDEIRA DISCIPLINADA, UNIPESSOAL LDA, NIF 517312646) is a Lisbon-based AI software studio founded in January 2023. We design and operate intelligent software platforms across career navigation, gamified education, video localization, and civic utilities.',
+      'Bandeira Disciplinada (BANDEIRA DISCIPLINADA, UNIPESSOAL LDA, NIF 517312646) is a Lisbon-based AI software studio founded in January 2023. We specialize in applied AI engineering, building intelligent platforms for career orientation, skills intelligence, and AI-assisted job application workflows.',
   },
   {
     question:
@@ -21,12 +21,13 @@ export const homeFAQs: FAQItemData[] = [
   {
     question: 'What software products are developed by Bandeira Disciplinada?',
     answer:
-      'Our primary portfolio includes: JobJa (jobja.org) for AI-powered career and resume advancement; ZeroG (zerog.work) for gamified spaced repetition learning; DestinAI (destinai.org) for career path simulation; SubFlow (subflow.work) for 100% private in-browser subtitle generation; PlusTime (plustime.watch) for entertainment tracking; and Portugal Tools Hub / PTHub (pthub.me) for Portuguese salary and tax calculations.',
+      'Our active portfolio centers on JobJa (jobja.org), an AI-assisted job application workspace for importing job postings, tailoring resumes and cover letters, preparing for interviews, and tracking applications; and DestinAI (destinai.org), an AI-powered career orientation and skills intelligence platform built on the European ESCO taxonomy across 3,000+ occupations and 13,000+ skills.',
   },
   {
-    question: 'How does Bandeira Disciplinada protect user privacy with AI?',
+    question:
+      'How does Bandeira Disciplinada approach explainability and privacy in AI?',
     answer:
-      'We adopt a privacy-first engineering philosophy. For example, our subtitle studio SubFlow operates entirely client-side using WebAssembly and local models, meaning video data and personal information never leave the user’s local device.',
+      'We build transparent, standards-grounded AI systems with privacy-conscious engineering—connecting DestinAI career pathways directly to conversational evidence and official ESCO classifications while protecting user data across all workflows.',
   },
   {
     question: 'Where is Bandeira Disciplinada headquartered?',

@@ -1,9 +1,9 @@
 import Divider from './Divider';
 import ProductCard from './ProductCard';
-import config from '../config/index.json';
+import { productsConfig } from '../config/products';
 
 const Product = () => {
-  const { product } = config;
+  const product = productsConfig;
 
   return (
     <section

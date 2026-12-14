@@ -13,7 +13,7 @@ interface SEOProps {
 
 export const SEO: React.FC<SEOProps> = ({
   title,
-  description = 'Bandeira Disciplinada is a certified Portuguese AI software studio developing cutting-edge platforms for career navigation, education, and financial utilities.',
+  description = 'Bandeira Disciplinada is a certified Portuguese AI software studio developing applied AI platforms for career orientation, skills intelligence, and job application workflows.',
   canonical,
   ogType = 'website',
   ogImage = '/assets/images/happyTeam.jpg',
@@ -47,7 +47,7 @@ export const SEO: React.FC<SEOProps> = ({
       <meta name="author" content="BANDEIRA DISCIPLINADA, UNIPESSOAL LDA" />
       <meta
         name="keywords"
-        content="Bandeira Disciplinada, JobJa, ZeroG, DestinAI, SubFlow, PlusTime, PTHub, AI Portugal, Startup Portugal, AI Software, Machine Learning, Resume Builder, Spaced Repetition"
+        content="Bandeira Disciplinada, JobJa, DestinAI, ESCO, AI Career Orientation, Skills Intelligence, AI Resume Builder, Applied AI Engineering, AI Portugal, Startup Portugal, Machine Learning"
       />
 
       {/* Robots */}

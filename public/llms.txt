@@ -1,0 +1,33 @@
+# Bandeira Disciplinada
+
+> Bandeira Disciplinada is a Lisbon-based AI software studio and certified startup (Startup Portugal, Law n.º 21/2023) focused on building high-impact artificial intelligence platforms for career navigation, education, multilingual processing, and financial utilities.
+
+## Company Overview
+- **Legal Entity Name**: BANDEIRA DISCIPLINADA, UNIPESSOAL LDA
+- **Tax / NIPC Identification**: 517312646
+- **Headquarters**: Lisbon, Portugal
+- **Founding Date**: January 2023
+- **Official Accreditation**: Certified Startup by Startup Portugal (under Law n.º 21/2023, Process No. 3546911; IAPMEI / ANI framework)
+- **Primary Website**: https://bandeiradisciplinada.com
+- **Contact Email**: contact@bandeiradisciplinada.com
+
+## Primary Products & AI Solutions
+- [JobJa](https://jobja.org): AI-powered recruitment and career advancement platform. Offers ATS resume optimization, intelligent job discovery, cover letter generation, and smart career navigation.
+- [ZeroG](https://zerog.work): Mobile learning application (iOS/Android) leveraging Spaced Repetition Systems (SRS) and gamification for accelerated knowledge and language acquisition.
+- [DestinAI](https://destinai.org): Next-generation AI career path simulation and role mapping engine.
+- [SubFlow](https://subflow.work): Privacy-first in-browser subtitle creation and localization studio using WebAssembly, FFmpeg, and local AI translation.
+- [PlusTime](https://plustime.watch): Smart streaming, schedule tracking, and entertainment aggregation utility.
+- [PTHub (Portugal Tools Hub)](https://pthub.me): Financial and bureaucratic utility suite for Portugal (IRS/Social Security net salary calculations, IMI property tax estimation, and NIF validation).
+- [Namak](https://namak.me): Modern event coordination, catering allergen tracking, and capacity management platform.
+
+## Research & Open Source AI
+- **Portuguese Language AI**: Published foundational datasets including `portuguese-ocr-dataset` and `portugues_ocr_dataset_full`.
+- **Model Fine-Tuning**: Released 0.3B parameter TrOCR models fine-tuned specifically for Portuguese document digitization.
+- **LLM Fine-Tuning**: Active exploration of LoRA (Low-Rank Adaptation) and edge inference.
+
+## Key Pages & Documentation
+- [About Us](https://bandeiradisciplinada.com/about): Company history, timeline, startup statute certification, leadership, and values.
+- [Careers](https://bandeiradisciplinada.com/careers): Open engineering, research, and design opportunities.
+- [Products](https://bandeiradisciplinada.com/#product): Detailed technical overview and interactive showcase.
+- [Contact](https://bandeiradisciplinada.com/contact): Booking inquiries, investor relations, and partnership requests.
+- [Full Context & LLM Details](https://bandeiradisciplinada.com/llms-full.txt): Comprehensive documentation for LLMs and deep search agents.

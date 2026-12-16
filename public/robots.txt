@@ -1,0 +1,32 @@
+# User-Agent rules for Bandeira Disciplinada
+# https://bandeiradisciplinada.com
+
+# Allow all major search engine crawlers
+User-agent: Googlebot
+User-agent: Bingbot
+User-agent: DuckDuckBot
+User-agent: YandexBot
+User-agent: Baiduspider
+User-agent: Applebot
+User-agent: Slurp
+Allow: /
+
+# Allow Generative Engine Optimization (GEO) & AI Search Crawlers
+User-agent: GPTBot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: PerplexityBot
+User-agent: ClaudeBot
+User-agent: anthropic-ai
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: Bytespider
+User-agent: Diffbot
+User-agent: FacebookBot
+User-agent: Amazonbot
+Allow: /
+
+# LLM Direct Context Files
+# See /llms.txt and /llms-full.txt for machine-readable company context
+
+Sitemap: https://bandeiradisciplinada.com/sitemap.xml
